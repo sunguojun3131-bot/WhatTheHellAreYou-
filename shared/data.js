@@ -355,7 +355,7 @@ export const QUESTIONS = [
     tag: 'emotion-family',
     text: '最好的朋友连续几天找你倾诉，你内心更像？',
     options: [
-      { text: '感觉到被需要，越聊越有有劲儿`', pole: 'E' },
+      { text: '感觉到被需要，越聊越有有劲儿', pole: 'E' },
       { text: '想陪，但也要给自己留点空档', pole: 'M' },
       { text: '心累，需要先回血再回消息', pole: 'I' },
     ],
@@ -377,7 +377,7 @@ export const QUESTIONS = [
     dimension: 'energy',
     text: '周末晚上没人约，你会？',
     options: [
-      { text: '自己刷存在感：发动态 / 找人聊', pole: 'E' },
+      { text: '自己找事做：出门逛 / 找人聊', pole: 'E' },
       { text: '都行，宅或出门看心情', pole: 'M' },
       { text: '暗爽，终于轮到我独处', pole: 'I' },
     ],
@@ -425,10 +425,10 @@ export const QUESTIONS = [
     kind: 'main',
     dimension: 'thinking',
     tag: 'emotion-family',
-    text: '你养了一盆仙人掌，养了两年，一直以为它不需要怎么照顾。某天突然发现它开了一朵小花，你最可能会?',
+    text: '你突然发现养了两年的仙人掌开花了，你最可能会?',
     options: [
       { text: '拍照上传识花软件，查询品种、花期、养护要点。', pole: 'R' },
-      { text: '蹲在花盆前看一会，伸手轻轻摸一摸花瓣', pole: 'F' },
+      { text: '蹲在花盆前看一会，伸手轻轻摸一摸花瓣。', pole: 'F' },
       { text: '给它戴上迷你墨镜，拍张写真发朋友圈，配文：“单曲《带刺的温柔》今日上线。', pole: 'N' },
     ],
   },
@@ -438,9 +438,9 @@ export const QUESTIONS = [
     dimension: 'thinking',
     text: '和别人吵起来意见不合，你更常：',
     options: [
-      { text: '把道理一条条讲明白', pole: 'R' },
-      { text: '先照顾对面心情，别把人聊炸', pole: 'F' },
-      { text: '突然抛出第三种谁都没想过的方案', pole: 'N' },
+      { text: '把道理一条条讲明白。', pole: 'R' },
+      { text: '先照顾对面心情，别把人聊炸。', pole: 'F' },
+      { text: '突然抛出第三种谁都没想过的方案。', pole: 'N' },
     ],
   },
   {
@@ -470,11 +470,11 @@ export const QUESTIONS = [
     id: 'q2g',
     kind: 'main',
     dimension: 'thinking',
-    text: '买东西时，啥最容易拿下你？',
+    text: '跟对象吵架时，你更在意对方的什么？',
     options: [
-      { text: '参数、评测、性价比', pole: 'R' },
-      { text: '第一眼喜欢，情绪价值拉满', pole: 'F' },
-      { text: '没见过！说不清但想试试', pole: 'N' },
+      { text: '对错', pole: 'R' },
+      { text: '情绪', pole: 'F' },
+      { text: '立场', pole: 'N' },
     ],
   },
 
@@ -659,7 +659,7 @@ export const QUESTIONS = [
   {
     id: 'h3',
     kind: 'hidden',
-    text: '你死了，阎王说搞错了，让你先随便投胎个东西凑合几年。他给你几个选择：',
+    text: '你死了，阎王说搞错了，让你先随便投个胎凑合几年。他给你几个选择：',
     options: [
       {
         text: '投成一把挂在古董店墙上的剑，从来不卖。每个客人询问时店主都指着你说：“那是镇店之宝，不报价。”其实你只是把普通的剑，店主在唬人，你知道，但你得配合。',

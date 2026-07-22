@@ -36,6 +36,8 @@ export default function Result() {
           persona,
           stats,
           dimensions: [],
+          match: null,
+          topCandidates: [],
           via: 'shared',
         });
       })
@@ -45,12 +47,12 @@ export default function Result() {
   async function share() {
     const url = `${window.location.origin}/result/${result.personaId}`;
     const title = '你是个什么东西？';
-    const text = `我是「${result.persona.emoji} ${result.persona.name}」——${result.persona.quote} 你也来测测？`;
+    const text = `我是「${result.persona.name}」——${result.persona.quote} 你也来测测？`;
 
     try {
       await trackShare();
     } catch {
-      /* 统计失败不挡分享 */
+      /* ignore */
     }
 
     if (navigator.share) {
@@ -59,7 +61,7 @@ export default function Result() {
         setToast('已唤起分享');
         return;
       } catch {
-        /* 用户取消则走复制 */
+        /* fallthrough */
       }
     }
 
@@ -76,7 +78,11 @@ export default function Result() {
     return (
       <main className="page">
         <p className="error">{error}</p>
-        <Link to="/quiz" className="btn btn-primary" style={{ display: 'block', textAlign: 'center', textDecoration: 'none', marginTop: 16 }}>
+        <Link
+          to="/quiz"
+          className="btn btn-primary"
+          style={{ display: 'block', textAlign: 'center', textDecoration: 'none', marginTop: 16 }}
+        >
           重新测试
         </Link>
       </main>
@@ -87,30 +93,55 @@ export default function Result() {
     return <div className="loading">结果生成中…</div>;
   }
 
-  const { persona, stats, dimensions } = result;
-  const percent = stats?.percent ?? 0;
+  const { persona, stats, dimensions, match } = result;
+  const userPercent = stats?.percent ?? 0;
 
   return (
     <main className="page">
-      <p className="result-you">
-        你是一<em>个</em>：
-      </p>
-      <div className="result-emoji">{persona.emoji}</div>
-      <h1 className="result-name">{persona.name}</h1>
-      <span className="result-tag">{persona.tag}</span>
-      <p className="result-quote">{persona.quote}</p>
-      <p className="result-percent">
-        约有 <strong style={{ color: 'var(--accent)' }}>{percent}%</strong> 的用户是此形象
-        {stats?.totalResults != null ? `（基于 ${stats.totalResults} 次结果）` : ''}
-      </p>
+      <section className="result-hero">
+        <p className="result-you">
+          你是一<em>个</em>：
+        </p>
+        <h1 className="result-name">{persona.name}</h1>
+        <span className="result-tag">{persona.tag}</span>
+        <p className="result-quote">{persona.quote}</p>
 
-      <div className="portrait-slot">
-        <strong>形象画像预留位</strong>
-        <span>以后在这里放专属立绘 / 插画</span>
-        <span style={{ fontSize: '2.5rem', marginTop: 8 }}>{persona.emoji}</span>
-      </div>
+        {match ? (
+          <div className="match-badge">
+            匹配度 {match.percent}% · 精准命中 {match.exactHits}/{match.exactTotal} 维
+          </div>
+        ) : null}
 
-      <p className="blurb">{persona.blurb}</p>
+        <p className="result-percent">
+          约有 <strong style={{ color: 'var(--accent)' }}>{userPercent}%</strong> 的用户是此形象
+          {stats?.totalResults != null ? `（基于 ${stats.totalResults} 次结果）` : ''}
+        </p>
+
+        <div className="portrait-slot">
+          <strong>形象画像预留位</strong>
+          <span>以后在这里放你设计的美术形象</span>
+        </div>
+      </section>
+
+      <section className="blurb-card">
+        <h3 style={{ margin: '0 0 8px', fontSize: '1rem' }}>该形象的简单解读</h3>
+        <p className="blurb">{persona.blurb}</p>
+      </section>
+
+      {match ? (
+        <section className="panel-card">
+          <h3>
+            {persona.name}
+            {persona.tag ? `（${persona.tag}）` : ''}
+          </h3>
+          <div className="match-badge" style={{ marginTop: 0 }}>
+            匹配度 {match.percent}% · 精准命中 {match.label}
+          </div>
+          <p className="match-desc">
+            按四维落点与形象原型比对：命中越高越像这个东西。命中率高时，它就是你的主画像。
+          </p>
+        </section>
+      ) : null}
 
       <div className="ad-slot ad-slot--inline" aria-hidden="true">
         <span>广告位预留</span>
@@ -118,14 +149,14 @@ export default function Result() {
 
       {dimensions?.length ? (
         <>
-          <h2 className="section-title">维度匹配度</h2>
+          <h2 className="section-title">维度倾向分析</h2>
           {dimensions.map((dim) => (
             <section key={dim.id} className="dim-card">
               <div className="dim-head">
                 <h3>
                   {dim.name} · {dim.winnerLabel}
                 </h3>
-                <span className="dim-match">{dim.matchPercent}%</span>
+                <span className="dim-match">倾向 {dim.matchPercent}%</span>
               </div>
               {dim.bars.map((bar) => (
                 <div key={bar.key} className={`bar-row ${bar.isWinner ? 'is-win' : ''}`}>

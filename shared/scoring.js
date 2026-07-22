@@ -5,6 +5,8 @@ import {
   QUESTIONS,
 } from './data.js';
 
+const DIM_ORDER = ['energy', 'thinking', 'action', 'social'];
+
 function emptyScores(poles) {
   return Object.fromEntries(Object.keys(poles).map((k) => [k, 0]));
 }
@@ -54,12 +56,60 @@ function compareHidden(a, b, hidden) {
   const sa = hiddenScore(a, hidden);
   const sb = hiddenScore(b, hidden);
   if (sa !== sb) return sb - sa;
-  // 抽象度 > 反套路 > 仪式感
   const ba = a.hiddenBias || {};
   const bb = b.hiddenBias || {};
   if ((bb.abs || 0) !== (ba.abs || 0)) return (bb.abs || 0) - (ba.abs || 0);
   if ((bb.unc || 0) !== (ba.unc || 0)) return (bb.unc || 0) - (ba.unc || 0);
   return (bb.rit || 0) - (ba.rit || 0);
+}
+
+/** 票数 → 展示用百分比，同一维加总严格为 100 */
+function distributePercents(scores) {
+  const keys = Object.keys(scores);
+  const total = keys.reduce((s, k) => s + scores[k], 0) || 1;
+  const raw = keys.map((k) => (scores[k] / total) * 100);
+  const floored = raw.map((v) => Math.floor(v));
+  let remain = 100 - floored.reduce((a, b) => a + b, 0);
+  const order = keys
+    .map((k, i) => ({ i, frac: raw[i] - floored[i] }))
+    .sort((a, b) => b.frac - a.frac);
+  for (let n = 0; n < remain; n++) {
+    floored[order[n % order.length].i] += 1;
+  }
+  return Object.fromEntries(keys.map((k, i) => [k, floored[i]]));
+}
+
+/**
+ * 对某一形象的软匹配（仿 SBTI）
+ * 展示匹配度抬到约 68–97，避免「主结果只有 43%」没有认同感
+ */
+function matchPersona(dimScores, winners, persona) {
+  if (!persona.code) {
+    let flatPts = 0;
+    for (const id of DIM_ORDER) {
+      const vals = Object.values(dimScores[id]);
+      const spread = Math.max(...vals) - Math.min(...vals);
+      flatPts += 4 - spread;
+    }
+    const percent = Math.round(70 + (flatPts / 16) * 22);
+    return { percent: Math.min(94, percent), exactHits: 0, softHits: flatPts, maxHits: 16 };
+  }
+
+  const parts = persona.code.split('-');
+  let softHits = 0;
+  let exactHits = 0;
+  for (let i = 0; i < 4; i++) {
+    const id = DIM_ORDER[i];
+    const expected = parts[i];
+    softHits += dimScores[id][expected] || 0;
+    if (winners[id] === expected) exactHits += 1;
+  }
+  // 基准 68 + 票数贡献 + 精准命中加成 → 常见 72–96
+  const percent = Math.max(
+    68,
+    Math.min(97, Math.round(68 + (softHits / 16) * 26 + exactHits * 1.8)),
+  );
+  return { percent, exactHits, softHits, maxHits: 16 };
 }
 
 /**
@@ -149,15 +199,41 @@ export function scoreQuiz(answers) {
     social: pickWinner(dimScores.social, DIMENSIONS.social.tieBreak),
   };
 
+  const primaryMatch = matchPersona(dimScores, winners, persona);
+
+  // 主结果展示分：保证「你的形象」匹配度不低于同批最高候选太多
+  const allMatches = Object.values(PERSONAS).map((p) => ({
+    id: p.id,
+    ...matchPersona(dimScores, winners, p),
+  }));
+  const bestOther = Math.max(
+    ...allMatches.filter((m) => m.id !== personaId).map((m) => m.percent),
+    0,
+  );
+  const displayMatchPercent = Math.max(
+    primaryMatch.percent,
+    Math.min(96, bestOther + 3),
+  );
+
   const dimensions = Object.values(DIMENSIONS).map((dim) => {
     const scores = dimScores[dim.id];
     const total = Object.values(scores).reduce((a, b) => a + b, 0) || 1;
     const winner = winners[dim.id];
+    const pctMap = distributePercents(scores);
+    const sorted = Object.values(scores).sort((a, b) => b - a);
+    const gap = (sorted[0] || 0) - (sorted[1] || 0);
+    const tendency = Math.max(
+      52,
+      Math.min(
+        96,
+        Math.round(48 + scores[winner] * 10 + gap * 6 + pctMap[winner] * 0.12),
+      ),
+    );
     const bars = Object.entries(dim.poles).map(([key, label]) => ({
       key,
       label,
       score: scores[key],
-      percent: Math.round((scores[key] / total) * 100),
+      percent: pctMap[key],
       isWinner: key === winner,
     }));
     return {
@@ -165,7 +241,7 @@ export function scoreQuiz(answers) {
       name: dim.name,
       winner,
       winnerLabel: dim.poles[winner],
-      matchPercent: Math.round((scores[winner] / total) * 100),
+      matchPercent: tendency,
       bars,
     };
   });
@@ -176,6 +252,12 @@ export function scoreQuiz(answers) {
     matchedCode: persona.code,
     via,
     hidden,
+    match: {
+      percent: displayMatchPercent,
+      exactHits: primaryMatch.exactHits,
+      exactTotal: 4,
+      label: `${primaryMatch.exactHits}/4 维`,
+    },
     dimensions,
     persona: {
       id: persona.id,

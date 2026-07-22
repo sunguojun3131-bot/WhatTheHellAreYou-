@@ -66,7 +66,7 @@ export const PERSONAS = {
     id: 'danmaku',
     code: 'E-F-A-C',
     emoji: '🗯️',
-    name: '满屏弹幕',
+    name: '弹幕',
     tag: '嘴替达人',
     quote: '家人们谁懂啊！！！',
     blurb:
@@ -90,7 +90,7 @@ export const PERSONAS = {
     emoji: '🥩',
     name: '一条毛肚',
     tag: '社交变色龙',
-    quote: '七上八下，刚刚好。',
+    quote: '一条毛肚，嗯。',
     blurb:
       '什么局都能涮进去。你懂火候，懂场合，七上八下之间刚好变成最会混的那一口。',
     hiddenBias: { abs: 0, rit: 0, unc: 1 },
@@ -103,7 +103,7 @@ export const PERSONAS = {
     tag: '天选宠儿',
     quote: '我好甜啊。',
     blurb:
-      '最好的那口默认归你。不是你争，是宇宙偶尔会把最甜的一勺舀给你。',
+      '你就是最招人喜欢的那个!',
     hiddenBias: { abs: 0, rit: 1, unc: 0 },
   },
   bag: {
@@ -125,7 +125,7 @@ export const PERSONAS = {
     tag: '和平主义者',
     quote: '事已至此，先睡觉吧。',
     blurb:
-      '事已至此，先睡。你对争执的终极答案通常是撤退，再撤退进梦里。',
+      '天塌下来当被子盖，地陷进去当蹦床玩。',
     hiddenBias: { abs: 1, rit: 0, unc: 0 },
   },
   crush: {
@@ -134,9 +134,9 @@ export const PERSONAS = {
     emoji: '💘',
     name: 'Crush',
     tag: '氛围制造机',
-    quote: '今天的副本：别人的 Crush。',
+    quote: '今天体验的人生副本是：别人暗恋对象的一生。',
     blurb:
-      '你不办事，空气会不对劲。稳稳地坐在场中央，让别人的心率自己加班。',
+      '你走过时，ta脑子里会自动切BGM，周围人都虚化成了背景板。',
     hiddenBias: { abs: 0, rit: 1, unc: 0 },
   },
   yyds: {
@@ -145,9 +145,9 @@ export const PERSONAS = {
     emoji: '⭐',
     name: 'YYDS',
     tag: '六边形战士',
-    quote: '我靠，这真 YYDS。',
+    quote: '我靠，这真 YYDS啊。',
     blurb:
-      '外放、清醒、能带队。你像说明书里的「推荐配置」，偶尔让人想骂一句真的 YYDS。',
+      '我用最简单粗暴直接的方式告诉你——你在我这儿，是顶格的。',
     hiddenBias: { abs: 0, rit: 1, unc: 0 },
   },
   flower: {
@@ -156,20 +156,20 @@ export const PERSONAS = {
     emoji: '🌸',
     name: '花开富贵',
     tag: '人生前辈',
-    quote: '花开的时候，你就来看我。',
+    quote: '花开的时候，你就来看我~',
     blurb:
-      '话少心软，来日方长。你不赶热闹，却在该开花的时候准时盛开。',
+      '宁静致远 顺其自然 海纳百川 随遇而安',
     hiddenBias: { abs: 0, rit: 2, unc: 0 },
   },
   dayun: {
     id: 'dayun',
     code: 'E-N-A-O',
     emoji: '🚛',
-    name: '大运',
+    name: '大运汽车',
     tag: '横冲直撞派',
     quote: '撞大运了！',
     blurb:
-      '油门比方向盘重要。路线可议，速度免谈，撞出一条自己的大运。',
+      '我还以为减速带呢',
     hiddenBias: { abs: 1, rit: 0, unc: 2 },
   },
   bubbletea: {
@@ -178,9 +178,9 @@ export const PERSONAS = {
     emoji: '🧋',
     name: 'QQㄋㄟㄋㄟ好喝到咩噗茶',
     tag: '快乐小孩',
-    quote: '我们店里没有卖珍珠奶茶。',
+    quote: '我们店里没有卖珍珠奶茶哦',
     blurb:
-      '情绪外放，天然要围观。你是菜单上最吵也最好喝的那一行——哪怕店员说没有。',
+      '你性格活泼外放，招人喜欢，所以能不能把这个名字念出来?',
     hiddenBias: { abs: 1, rit: 0, unc: 0 },
   },
   hard_to_say: {
@@ -191,7 +191,7 @@ export const PERSONAS = {
     tag: '理性观察员',
     quote: '我准备了两套说辞。',
     blurb:
-      '两套说辞，先不站队。你看戏比下场快，评价比表态稳。',
+      '表面上云淡风轻，心里其实腥风血雨了吧',
     hiddenBias: { abs: 0, rit: 1, unc: 0 },
   },
   yabi: {
@@ -200,9 +200,9 @@ export const PERSONAS = {
     emoji: '🤪',
     name: '亚比囧囧囧',
     tag: '抽象艺术家',
-    quote: '我的脑回路可能没有出口。',
+    quote: '中年硬汉 卖萌核弹',
     blurb:
-      '能带队，往抽象里开。你的脑回路像施工中的立交桥，别人跟着走也会迷路，但很刺激。',
+      '这个啥意思我也不知道，但是很抽象!那就够了!你会带着队伍往前冲，同时也有照顾到小细节的温柔。',
     hiddenBias: { abs: 2, rit: 0, unc: 1 },
   },
   beef_noodle: {
@@ -213,7 +213,7 @@ export const PERSONAS = {
     tag: '原则主义者',
     quote: '欸！弄一碗面给你！',
     blurb:
-      '配方不改，独门独户。你有自己的规矩，像一碗不肯随便加减料的牛肉面。',
+      '不加葱花就不加嘛，我也妹加啊。你做事讲究原则与规矩，认真负责，但有时候还需要一点变通',
     hiddenBias: { abs: 0, rit: 1, unc: 1 },
   },
   tomato: {
@@ -224,7 +224,7 @@ export const PERSONAS = {
     tag: '自洽哲学家',
     quote: '要不要蘸个番茄酱？',
     blurb:
-      '矛盾闭环，我很自洽。你能把两件看起来打架的事炒成一道菜，还问要不要蘸酱。',
+      '渴了可以整点白开水兑纯净水喝。你是朋友中的点子王，总能逗的朋友捧腹大笑',
     hiddenBias: { abs: 1, rit: 0, unc: 2 },
   },
   thanks: {
@@ -232,10 +232,10 @@ export const PERSONAS = {
     code: 'M-R-S-C',
     emoji: '📽️',
     name: 'PPT最后一页的谢谢观看',
-    tag: '完美收尾者',
+    tag: '结尾即跑路',
     quote: '汇报人：谢谢观看！',
     blurb:
-      '开场随意，结尾必须干净。你擅长把事情收到一个句号，再礼貌地说谢谢观看。',
+      '"你这个结尾能不能丰富一点？" "谢——谢——观——看——"。不管如何，反正我表面礼貌了，你们如何想那我不管，溜了~',
     hiddenBias: { abs: 0, rit: 2, unc: 0 },
   },
   ctrl_z: {
@@ -246,7 +246,7 @@ export const PERSONAS = {
     tag: '修正大师',
     quote: '我能退回去再测一遍吗？',
     blurb:
-      '允许撤回是基本人权。你做事可以，但请保留撤销键，人生也值得多几个存档点。',
+      '什么叫Ctrl+Z不能撤回Ctrl+Z? 你理性多于感性，做事以稳为主，虽然有的时候可能慢半拍后知后觉',
     hiddenBias: { abs: 0, rit: 2, unc: 0 },
   },
   tape: {
@@ -257,7 +257,7 @@ export const PERSONAS = {
     tag: '执着探索者',
     quote: '不是，我都摸好几圈了。',
     blurb:
-      '转三圈也不放弃。你找起点的毅力，够写进说明书的故障排除章节。',
+      '找了一圈又一圈，你会不断探索，独自专研。',
     hiddenBias: { abs: 0, rit: 1, unc: 1 },
   },
   fishball: {
@@ -301,7 +301,7 @@ export const PERSONAS = {
     tag: '普通人',
     quote: '你是人类。',
     blurb:
-      '四维都挺平衡，系统懒得给你贴更奇怪的标签。恭喜，你是个人——在这个测试里，这反而稀有。',
+      '四维都挺平衡，系统懒得给你贴更奇怪的标签。恭喜，你是个人。',
     hiddenBias: { abs: 0, rit: 0, unc: 0 },
   },
 };
@@ -317,16 +317,16 @@ export const PERSONA_BY_CODE = Object.fromEntries(
  * answers 数组按此顺序，值为选项 index 0-based
  */
 export const QUESTIONS = [
-  // 1-4 energy
+  // 卷面 1-4 能量
   {
     id: 'q1',
     kind: 'main',
     dimension: 'energy',
-    text: '突然多出整整一天空白时间，你？',
+    text: '突然多出一整天空闲，你？',
     options: [
-      { text: '约人出门，把日子弄响一点', pole: 'E' },
-      { text: '看状态：能浪浪，能窝窝', pole: 'M' },
-      { text: '这段电量只给自己', pole: 'I' },
+      { text: '约人出门玩，日子要热闹', pole: 'E' },
+      { text: '看心情：想玩就玩，想躺就躺', pole: 'M' },
+      { text: '谢谢，这段时间只属于我自己', pole: 'I' },
     ],
   },
   {
@@ -335,103 +335,105 @@ export const QUESTIONS = [
     dimension: 'energy',
     text: '群里突然@所有人，你？',
     options: [
-      { text: '已在输出表情包或长语音', pole: 'E' },
-      { text: '先看别人怎么回再出手', pole: 'M' },
-      { text: '已读。世界与我无关', pole: 'I' },
+      { text: '表情包 / 语音已就位', pole: 'E' },
+      { text: '先看别人怎么回，再决定出不出手', pole: 'M' },
+      { text: '已读。关我啥事', pole: 'I' },
     ],
   },
   {
     id: 'q3',
     kind: 'main',
     dimension: 'energy',
-    text: '朋友说「出来浪」，你第一反应？',
+    text: '朋友说「出来玩」，你第一反应？',
     options: [
-      { text: '在哪集合', pole: 'E' },
-      { text: '啥局？累不累？有饭吗', pole: 'M' },
-      { text: '精神支持，人在家里', pole: 'I' },
+      { text: '在哪集合？我现在就出门', pole: 'E' },
+      { text: '啥局？累不累？有没有饭', pole: 'M' },
+      { text: '精神上支持，人还在被窝', pole: 'I' },
     ],
   },
   {
     id: 'q4',
     kind: 'main',
     dimension: 'energy',
-    text: '你更受不了哪种消耗？',
+    text: '你更受不了哪种情况？',
     options: [
-      { text: '太安静，像人生在缓冲', pole: 'E' },
-      { text: '节奏乱，忽冷忽热', pole: 'M' },
-      { text: '被迫营业、被迫社交', pole: 'I' },
+      { text: '生活平淡，没有任何波澜', pole: 'E' },
+      { text: '计划乱套，一会儿急一会儿闲', pole: 'M' },
+      { text: '被迫营业、没话硬聊', pole: 'I' },
     ],
   },
-  // VOID-1
+  // 卷面 5 VOID-1
   {
     id: 'void1',
     kind: 'void',
-    text: '这道题没有题目，请盲选：',
+    text: '无题，任选之：',
     options: [
       { text: '选什么好呢？要不选 A？' },
-      { text: '仔细想想可能 B 也行吧？' },
+      { text: '仔细想想 B 也行吧？' },
       { text: '选 C 的概率为 25%' },
       { text: '都考虑到这了，就选 D 吧！' },
     ],
   },
-  // 5-8 thinking
+  // 卷面 6-9 思考
   {
     id: 'q5',
     kind: 'main',
     dimension: 'thinking',
     text: '朋友说「我有个想法」，你回：',
     options: [
-      { text: '具体怎么做？坑在哪？', pole: 'R' },
-      { text: '你很兴奋嘛，说说看', pole: 'F' },
-      { text: '说，我帮你变得更奇怪', pole: 'N' },
+      { text: '咋实现？坑在哪？先讲清楚', pole: 'R' },
+      { text: '听起来你有把握，说说', pole: 'F' },
+      { text: '说！我帮你把它变得更离谱', pole: 'N' },
     ],
   },
   {
     id: 'q6',
     kind: 'main',
     dimension: 'thinking',
-    text: '看到「自动翻面煎蛋机」，你：',
+    text: '刷到「自动翻面煎蛋机」，你：',
     options: [
-      { text: '真省事吗？值得买吗？', pole: 'R' },
-      { text: '挺可爱，有点想支持', pole: 'F' },
-      { text: '弱，我能设计更离谱的', pole: 'N' },
+      { text: '真的有用吗？值不值得买？', pole: 'R' },
+      { text: '样式很好看，图案我也很喜欢!', pole: 'F' },
+      { text: '弱爆了，我能自己做出更牛b的', pole: 'N' },
     ],
   },
   {
     id: 'q7',
     kind: 'main',
     dimension: 'thinking',
-    text: '和别人意见不合时，你更常：',
+    text: '和别人吵起来意见不合，你更常：',
     options: [
-      { text: '把逻辑摊开讲清楚', pole: 'R' },
-      { text: '先顾对面的心情', pole: 'F' },
-      { text: '甩出第三种歪方案', pole: 'N' },
+      { text: '把道理一条条讲明白', pole: 'R' },
+      { text: '先照顾对面心情，别把人聊炸', pole: 'F' },
+      { text: '突然抛出第三种谁都没想过的方案', pole: 'N' },
     ],
   },
   {
     id: 'q8',
     kind: 'main',
     dimension: 'thinking',
-    text: '买东西时最容易被啥拿下？',
+    text: '加班到深夜，你趴在桌上打了个盹。再睁眼时，眼前是雕花的木梁，身下是锦缎的被褥，空气里弥漫着淡淡的檀香味。你猛坐起来，发现自己穿着一身陌生的古装长袍，手机、电脑全都不见了，只有手边放着一盏温茶。\n' +
+        '就在你还没理清思绪的时候，一个丫鬟打扮的姑娘推门进来，看见你醒了，惊喜地回头喊：“主子醒了！”然后转过来对你说：“外头有客求见，已经等了您一个时辰了。” \n' +
+        '你深吸一口气之后：',
     options: [
-      { text: '参数、评测、性价比', pole: 'R' },
-      { text: '第一眼感觉 / 情绪价值', pole: 'F' },
-      { text: '没见过，说不清但想试', pole: 'N' },
+      { text: '说:"先别让任何人进来。给我一炷香的时间，把这里的基本情况——我是谁、这是什么地方、外面那人是谁、找我什么事原原本本告诉我。"', pole: 'R' },
+      { text: '没有急着问事情，而是看着眼前这个满脸关切的陌生姑娘，轻声说了句：“别慌，我没事。你也先坐下歇口气。', pole: 'F' },
+      { text: '低头看了看自己这身打扮，又看了看屋里的陈设，忽然开口：“行，让他进来吧——不过我有个要求，待会儿不管我说什么，你都得配合我，就当咱俩在演一出戏。', pole: 'N' },
     ],
   },
-  // H1
+  // 卷面 10 H1
   {
     id: 'h1',
     kind: 'hidden',
-    text: '电梯到了你要的楼层，门开了，里面所有人同时看向你，又同时不说话。你？',
+    text: '进电梯时，里面所有人同时都在看你，又同时不说话，你？',
     options: [
-      { text: '也盯回去，并在脑内给他们每人起一个离谱外号', abs: 2, rit: 0, unc: 0 },
-      { text: '先分析：是不是我鞋很怪 / 门开错了 / 集体表演艺术', abs: 0, rit: 1, unc: 0 },
-      { text: '掏手机，眼神死，当自己是空气的亲戚', abs: 0, rit: 0, unc: 0 },
-      { text: '主动开口整活：「今天这电梯挺热闹的啊」', abs: 1, rit: 0, unc: 0 },
+      { text: '自然地看回去，自然地进电梯', abs: 0, rit: 0, unc: 0 },
+      { text: '第一时间考虑是不是自己妆花了 / 拉链没拉 / 衣服穿反了', abs: 0, rit: 1, unc: 0 },
+      { text: '社恐犯了，连忙掏出手机假装回消息', abs: 0, rit: 0, unc: 0 },
+      { text: '主动打招呼：「好多人啊~」', abs: 1, rit: 0, unc: 0 },
     ],
   },
-  // 9-12 action
+  // 卷面 11-14 行动
   {
     id: 'q9',
     kind: 'main',
@@ -439,8 +441,8 @@ export const QUESTIONS = [
     text: '截止日期砸脸上，你：',
     options: [
       { text: '立刻开干，边做边改', pole: 'A' },
-      { text: '重排优先级，再推进', pole: 'S' },
-      { text: '先缓缓，明天也是新的一天', pole: 'G' },
+      { text: '先排个序，再稳稳推进', pole: 'S' },
+      { text: '先缓缓，大不了明天是新的一天', pole: 'G' },
     ],
   },
   {
@@ -449,9 +451,9 @@ export const QUESTIONS = [
     dimension: 'action',
     text: '出门旅行，你是：',
     options: [
-      { text: '到了再说，腿比计划快', pole: 'A' },
-      { text: '关键点订好，细节可调', pole: 'S' },
-      { text: '人在旅途，地图是装饰', pole: 'G' },
+      { text: '到了再说，腿比攻略快', pole: 'A' },
+      { text: '酒店景点先订好，再定个攻略', pole: 'S' },
+      { text: '想去哪去哪，遇到啥算啥', pole: 'G' },
     ],
   },
   {
@@ -460,23 +462,23 @@ export const QUESTIONS = [
     dimension: 'action',
     text: '学新技能时：',
     options: [
-      { text: '直接上手撞', pole: 'A' },
-      { text: '教程过一遍再练', pole: 'S' },
-      { text: '兴趣在就学，不在就散', pole: 'G' },
+      { text: '管他呢，先用一下试试', pole: 'A' },
+      { text: '不行我得看看教程先', pole: 'S' },
+      { text: '想学时再学，不想学先放一边', pole: 'G' },
     ],
   },
   {
     id: 'q12',
     kind: 'main',
     dimension: 'action',
-    text: '计划被临时打乱，你：',
+    text: '计划突然黄了，你？',
     options: [
-      { text: '马上另起一版行动', pole: 'A' },
-      { text: '有点烦，但能收束', pole: 'S' },
-      { text: '顺了，当赠送支线', pole: 'G' },
+      { text: '秒换 Plan B，马上开干', pole: 'A' },
+      { text: '骂两句，再把节奏拢回来', pole: 'S' },
+      { text: '行吧，就当送的支线任务', pole: 'G' },
     ],
   },
-  // VOID-2
+  // 卷面 15 VOID-2
   {
     id: 'void2',
     kind: 'void',
@@ -484,80 +486,80 @@ export const QUESTIONS = [
     options: [
       { text: '52 号' },
       { text: '赛尔号' },
-      { text: '兄弟扫个号' },
+      { text: '营销号' },
       { text: '蒋介石' },
     ],
   },
-  // 13-16 social
+  // 卷面 16-19 社交
   {
     id: 'q13',
     kind: 'main',
     dimension: 'social',
     text: '陌生聚会里，你更像：',
     options: [
-      { text: '先开口，场子我来暖', pole: 'L' },
-      { text: '找两三个能聊的搭伙', pole: 'C' },
-      { text: '角落观察员 / 刷手机', pole: 'O' },
+      { text: '先开口暖场的那个', pole: 'L' },
+      { text: '找两三个能聊的搭子待着', pole: 'C' },
+      { text: '角落摸鱼，手机才是真朋友', pole: 'O' },
     ],
   },
   {
     id: 'q14',
     kind: 'main',
     dimension: 'social',
-    text: '小组作业，你天然位置是：',
+    text: '小组作业，你通常是：',
     options: [
-      { text: '定方向、催进度', pole: 'L' },
-      { text: '认领一块，和其他人对齐', pole: 'C' },
-      { text: '自己那份交差，少开会', pole: 'O' },
+      { text: '定方向、催进度的人', pole: 'L' },
+      { text: '一起干活，跟大家对齐', pole: 'C' },
+      { text: '自己那份做好就行，少开会', pole: 'O' },
     ],
   },
   {
     id: 'q15',
     kind: 'main',
     dimension: 'social',
-    text: '朋友遇事，你更常：',
+    text: '朋友遇到麻烦，你更常：',
     options: [
       { text: '直接上手帮他搞定', pole: 'L' },
-      { text: '陪着商量，一起扛', pole: 'C' },
-      { text: '「需要再说」，不擅自闯入', pole: 'O' },
+      { text: '一起想办法', pole: 'C' },
+      { text: '「需要再说」，不擅自冲进去', pole: 'O' },
     ],
   },
   {
     id: 'q16',
     kind: 'main',
     dimension: 'social',
-    text: '新认识的人，你通常：',
+    text: '新认识一个人，你通常：',
     options: [
-      { text: '很快推到「挺熟」', pole: 'L' },
-      { text: '慢慢来往成搭子', pole: 'C' },
-      { text: '礼貌距离，缘分靠天', pole: 'O' },
+      { text: '很快就熟到能互损', pole: 'L' },
+      { text: '慢慢来往，顺成搭子', pole: 'C' },
+      { text: '礼貌点头，缘分看天', pole: 'O' },
     ],
   },
-  // H2
+  // 卷面 20 H2
   {
     id: 'h2',
     kind: 'hidden',
-    text: '你刚做完一件小事（交作业 / 拆快递 / 刷完这题），结束的方式更像？',
+    text: '你做完一件事后会？',
     options: [
-      { text: '必须有个收尾：保存、拍照、谢谢观看、或者再确认一遍', abs: 0, rit: 2, unc: 0 },
-      { text: '做完就做完，结束是资本家编的', abs: 0, rit: 0, unc: 1 },
-      { text: '回过神来才发现自己已经在干下一件毫无关联的事', abs: 1, rit: 0, unc: 0 },
-      { text: '按惯例走完流程，不额外发挥', abs: 0, rit: 1, unc: 0 },
+      { text: '保存、拍照，或者再确认一遍', abs: 0, rit: 2, unc: 0 },
+      { text: '做完就做完咯，没啥稀奇的', abs: 0, rit: 0, unc: 1 },
+      { text: '回过神发现已经在做下一件事', abs: 1, rit: 0, unc: 0 },
+      { text: '在待办里打个勾，才算真正结束', abs: 0, rit: 1, unc: 0 },
     ],
   },
-  // H3
+  // 卷面 21 H3（换题，避免与「学新技能」雷同）
   {
     id: 'h3',
     kind: 'hidden',
-    text: '新玩意到手，说明书就摊在旁边。你？',
+    text: '朋友聚餐点菜，你更像？',
     options: [
-      { text: '说明书是什么？先插上 / 先点开 / 先按那个最大的键', abs: 0, rit: 0, unc: 2 },
-      { text: '至少翻到「安全注意事项」再动手', abs: 0, rit: 1, unc: 0 },
-      { text: '说明书倒着翻，专门找有没有隐藏彩蛋页', abs: 1, rit: 0, unc: 0 },
-      { text: '先发给会用的朋友：「这个怎么开」', abs: 0, rit: 0, unc: 0 },
+      { text: '专点没吃过的，生死看淡', abs: 0, rit: 0, unc: 2 },
+      { text: '先对齐忌口和预算，再下单', abs: 0, rit: 1, unc: 0 },
+      { text: '提议整桌整成一个奇怪主题宴', abs: 1, rit: 0, unc: 0 },
+      { text: '「你们点，我都行」', abs: 0, rit: 0, unc: 0 },
     ],
   },
-  // VOID-3 last
+  // 卷面 22 VOID-3
   {
     id: 'void3',
     kind: 'void',

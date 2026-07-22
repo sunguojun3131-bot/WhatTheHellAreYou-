@@ -1,17 +1,18 @@
 :root {
-  --bg0: #1a1510;
-  --bg1: #2a2118;
-  --bg2: #3d3124;
-  --ink: #f6efe4;
-  --muted: #c4b59a;
-  --accent: #e8a04a;
-  --accent2: #ff6b4a;
-  --card: rgba(255, 248, 235, 0.06);
-  --line: rgba(246, 239, 228, 0.12);
-  --ok: #7dcea0;
+  --bg: #eef3f9;
+  --bg-accent: #e3ecf6;
+  --ink: #1e293b;
+  --muted: #64748b;
+  --accent: #4f7cac;
+  --accent-soft: #d7e5f4;
+  --accent2: #6b9bd1;
+  --card: #ffffff;
+  --line: #d8e0ea;
+  --ok: #3d9a7a;
   --font-display: 'ZCOOL KuaiLe', 'Noto Sans SC', sans-serif;
   --font-body: 'Noto Sans SC', system-ui, sans-serif;
   --radius: 16px;
+  --shadow: 0 8px 28px rgba(79, 124, 172, 0.08);
   --safe-bottom: env(safe-area-inset-bottom, 0px);
 }
 
@@ -30,9 +31,9 @@ body {
   font-family: var(--font-body);
   color: var(--ink);
   background:
-    radial-gradient(120% 80% at 10% -10%, #4a3420 0%, transparent 55%),
-    radial-gradient(90% 60% at 100% 0%, #3a1f28 0%, transparent 50%),
-    linear-gradient(165deg, var(--bg0), #12100c 60%, #1c1814);
+    radial-gradient(90% 60% at 100% 0%, #dbe7f5 0%, transparent 55%),
+    radial-gradient(80% 50% at 0% 100%, #e8eef7 0%, transparent 50%),
+    var(--bg);
   background-attachment: fixed;
   -webkit-font-smoothing: antialiased;
   -webkit-tap-highlight-color: transparent;
@@ -67,12 +68,24 @@ a {
   }
 }
 
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
 .brand-cn {
   font-family: var(--font-display);
   font-size: clamp(2.2rem, 9vw, 2.8rem);
   line-height: 1.15;
   margin: 0;
   letter-spacing: 0.02em;
+  color: var(--ink);
 }
 
 .brand-en {
@@ -112,13 +125,13 @@ a {
 
 .btn-primary {
   background: linear-gradient(135deg, var(--accent), var(--accent2));
-  color: #1a1008;
+  color: #fff;
   width: 100%;
-  box-shadow: 0 10px 30px rgba(232, 160, 74, 0.25);
+  box-shadow: 0 10px 24px rgba(79, 124, 172, 0.28);
 }
 
 .btn-ghost {
-  background: transparent;
+  background: var(--card);
   color: var(--muted);
   border: 1px solid var(--line);
 }
@@ -135,16 +148,15 @@ a {
 
 .hero-art {
   margin: 28px 0 24px;
-  height: 180px;
+  height: 160px;
   border-radius: var(--radius);
-  background:
-    linear-gradient(145deg, rgba(232, 160, 74, 0.18), transparent 50%),
-    linear-gradient(0deg, rgba(0, 0, 0, 0.25), transparent),
-    var(--bg2);
+  background: var(--card);
   border: 1px solid var(--line);
+  box-shadow: var(--shadow);
   display: grid;
   place-items: center;
-  font-size: 4.5rem;
+  color: var(--muted);
+  font-size: 0.9rem;
   position: relative;
   overflow: hidden;
 }
@@ -152,9 +164,9 @@ a {
 .hero-art::after {
   content: '';
   position: absolute;
-  inset: auto -20% -40% -20%;
+  inset: auto -20% -50% -20%;
   height: 70%;
-  background: radial-gradient(circle, rgba(255, 107, 74, 0.25), transparent 60%);
+  background: radial-gradient(circle, rgba(79, 124, 172, 0.18), transparent 60%);
   animation: pulse 4s ease-in-out infinite;
 }
 
@@ -179,11 +191,11 @@ a {
 
 .chip {
   font-size: 0.78rem;
-  color: var(--muted);
-  border: 1px solid var(--line);
+  color: var(--accent);
+  border: 1px solid var(--accent-soft);
   border-radius: 999px;
   padding: 6px 10px;
-  background: var(--card);
+  background: #fff;
 }
 
 /* Quiz */
@@ -191,18 +203,18 @@ a {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 14px;
+  margin-bottom: 10px;
   color: var(--muted);
-  font-size: 0.85rem;
+  font-size: 0.9rem;
+  font-weight: 600;
 }
 
 .progress {
-  height: 6px;
-  background: var(--card);
+  height: 8px;
+  background: #dde6f0;
   border-radius: 999px;
   overflow: hidden;
   margin-bottom: 22px;
-  border: 1px solid var(--line);
 }
 
 .progress > span {
@@ -210,14 +222,11 @@ a {
   height: 100%;
   background: linear-gradient(90deg, var(--accent), var(--accent2));
   border-radius: inherit;
-  transition: width 0.25s ease;
+  transition: width 0.28s ease;
 }
 
-.q-kind {
-  display: inline-block;
-  font-size: 0.75rem;
-  color: var(--accent);
-  margin-bottom: 8px;
+.q-panel {
+  animation: slideIn 0.28s ease both;
 }
 
 .q-text {
@@ -225,6 +234,7 @@ a {
   font-size: 1.35rem;
   line-height: 1.4;
   margin: 0 0 18px;
+  color: var(--ink);
 }
 
 .options {
@@ -245,12 +255,14 @@ a {
   line-height: 1.45;
   font-family: inherit;
   cursor: pointer;
-  transition: border-color 0.15s ease, background 0.15s ease;
+  box-shadow: 0 2px 8px rgba(30, 41, 59, 0.03);
+  transition: border-color 0.15s ease, background 0.15s ease, transform 0.15s ease;
 }
 
 .option.is-selected {
   border-color: var(--accent);
-  background: rgba(232, 160, 74, 0.16);
+  background: var(--accent-soft);
+  transform: scale(1.01);
 }
 
 .option-key {
@@ -260,7 +272,20 @@ a {
   font-weight: 700;
 }
 
-/* Result */
+.quiz-footer {
+  margin-top: 20px;
+}
+
+/* Result — light cards, centered identity */
+.result-hero {
+  text-align: center;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 22px 18px 18px;
+  box-shadow: var(--shadow);
+}
+
 .result-you {
   color: var(--muted);
   font-size: 0.95rem;
@@ -273,56 +298,66 @@ a {
   font-weight: 700;
 }
 
-.result-emoji {
-  font-size: 4rem;
-  line-height: 1;
-  margin: 12px 0 4px;
-}
-
 .result-name {
   font-family: var(--font-display);
-  font-size: clamp(1.8rem, 7vw, 2.3rem);
-  margin: 0;
-  line-height: 1.2;
+  font-size: clamp(1.85rem, 7.5vw, 2.35rem);
+  margin: 10px 0 0;
+  line-height: 1.25;
+  color: var(--ink);
 }
 
 .result-tag {
   display: inline-block;
-  margin-top: 10px;
+  margin-top: 12px;
   padding: 4px 12px;
   border-radius: 999px;
-  background: rgba(232, 160, 74, 0.15);
+  background: var(--accent-soft);
   color: var(--accent);
   font-size: 0.85rem;
+  font-weight: 600;
 }
 
 .result-quote {
-  margin: 16px 0 0;
-  font-size: 1.15rem;
-  font-weight: 700;
-  line-height: 1.4;
+  margin: 14px 0 0;
+  font-size: 1.05rem;
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--ink);
 }
 
 .result-percent {
   margin: 10px 0 0;
   color: var(--muted);
-  font-size: 0.92rem;
+  font-size: 0.9rem;
+}
+
+.match-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 14px;
+  padding: 8px 12px;
+  border-radius: 999px;
+  background: #e8f3ee;
+  color: var(--ok);
+  font-size: 0.82rem;
+  font-weight: 700;
 }
 
 .portrait-slot {
-  margin: 20px 0;
-  min-height: 220px;
-  border-radius: var(--radius);
-  border: 1px dashed rgba(232, 160, 74, 0.35);
+  margin: 16px 0 0;
+  min-height: 240px;
+  border-radius: 14px;
+  border: 1px dashed #b7c6d8;
   background:
     repeating-linear-gradient(
       -45deg,
       transparent,
       transparent 8px,
-      rgba(255, 255, 255, 0.02) 8px,
-      rgba(255, 255, 255, 0.02) 16px
+      rgba(79, 124, 172, 0.04) 8px,
+      rgba(79, 124, 172, 0.04) 16px
     ),
-    var(--bg1);
+    #f7fafc;
   display: grid;
   place-items: center;
   color: var(--muted);
@@ -333,20 +368,97 @@ a {
 
 .portrait-slot strong {
   color: var(--ink);
-  font-size: 1rem;
+  font-size: 0.95rem;
+}
+
+.blurb-card,
+.panel-card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 16px;
+  margin-top: 14px;
+  box-shadow: var(--shadow);
 }
 
 .blurb {
   margin: 0;
-  line-height: 1.7;
-  color: #e8dfd0;
+  line-height: 1.75;
+  color: #334155;
   font-size: 0.98rem;
 }
 
 .section-title {
   font-family: var(--font-display);
-  font-size: 1.25rem;
-  margin: 32px 0 14px;
+  font-size: 1.2rem;
+  margin: 28px 0 0;
+  color: var(--ink);
+}
+
+.panel-card h3 {
+  margin: 0 0 10px;
+  font-size: 1rem;
+}
+
+.match-desc {
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+
+.candidate-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.candidate-item {
+  display: grid;
+  grid-template-columns: 28px 1fr auto;
+  gap: 8px;
+  align-items: start;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.candidate-item:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.candidate-rank {
+  color: var(--accent);
+  font-weight: 800;
+  font-size: 0.95rem;
+}
+
+.candidate-name {
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+.candidate-quote {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 0.8rem;
+  line-height: 1.4;
+}
+
+.candidate-score {
+  text-align: right;
+  color: var(--accent);
+  font-weight: 800;
+  font-size: 0.95rem;
+  white-space: nowrap;
+}
+
+.candidate-hits {
+  display: block;
+  color: var(--muted);
+  font-size: 0.75rem;
+  font-weight: 500;
+  margin-top: 2px;
 }
 
 .dim-card {
@@ -354,7 +466,8 @@ a {
   border: 1px solid var(--line);
   border-radius: var(--radius);
   padding: 14px;
-  margin-bottom: 12px;
+  margin-top: 12px;
+  box-shadow: var(--shadow);
 }
 
 .dim-head {
@@ -389,11 +502,12 @@ a {
 
 .bar-row.is-win {
   color: var(--ink);
+  font-weight: 600;
 }
 
 .bar-track {
   height: 8px;
-  background: rgba(0, 0, 0, 0.25);
+  background: #e8eef5;
   border-radius: 999px;
   overflow: hidden;
 }
@@ -401,7 +515,7 @@ a {
 .bar-fill {
   height: 100%;
   border-radius: inherit;
-  background: rgba(196, 181, 154, 0.45);
+  background: #b7c9dc;
 }
 
 .bar-row.is-win .bar-fill {
@@ -409,13 +523,13 @@ a {
 }
 
 .ad-slot {
-  border: 1px dashed var(--line);
+  border: 1px dashed #c5d0dc;
   border-radius: 12px;
-  color: rgba(196, 181, 154, 0.55);
+  color: #94a3b8;
   font-size: 0.75rem;
   display: grid;
   place-items: center;
-  background: rgba(0, 0, 0, 0.15);
+  background: rgba(255, 255, 255, 0.55);
 }
 
 .ad-slot--footer {
@@ -427,6 +541,7 @@ a {
   height: 50px;
   z-index: 20;
   backdrop-filter: blur(8px);
+  background: rgba(255, 255, 255, 0.85);
 }
 
 .ad-slot--inline {
@@ -439,9 +554,9 @@ a {
   left: 50%;
   bottom: calc(80px + var(--safe-bottom));
   transform: translateX(-50%);
-  background: rgba(20, 16, 12, 0.92);
-  border: 1px solid var(--line);
-  color: var(--ink);
+  background: rgba(30, 41, 59, 0.92);
+  border: none;
+  color: #fff;
   padding: 10px 16px;
   border-radius: 999px;
   font-size: 0.85rem;
@@ -456,7 +571,7 @@ a {
 }
 
 .error {
-  color: #ff8f7a;
+  color: #e11d48;
   margin-top: 12px;
   font-size: 0.9rem;
 }

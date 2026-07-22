@@ -4,7 +4,7 @@ export default function Home() {
   return (
     <main className="page">
       <p className="chip" style={{ display: 'inline-block' }}>
-        娱乐向 · 无需登录 · 约 3 分钟
+        娱乐向 · 无需登录 · 约 4 分钟 · 30 题
       </p>
       <h1 className="brand-cn">你是个什么东西？</h1>
       <p className="brand-en">What the Hell Are You?</p>

@@ -81,18 +81,29 @@ function distributePercents(scores) {
 
 /**
  * 对某一形象的软匹配（仿 SBTI）
- * 展示匹配度抬到约 68–97，避免「主结果只有 43%」没有认同感
+ * maxHits = 四维票数之和（现为每维 6 题 → 24）
  */
 function matchPersona(dimScores, winners, persona) {
+  const dimTotals = DIM_ORDER.map((id) =>
+    Object.values(dimScores[id]).reduce((a, b) => a + b, 0),
+  );
+  const maxHits = dimTotals.reduce((a, b) => a + b, 0) || 24;
+  const perDimMax = dimTotals[0] || 6;
+
   if (!persona.code) {
     let flatPts = 0;
     for (const id of DIM_ORDER) {
       const vals = Object.values(dimScores[id]);
       const spread = Math.max(...vals) - Math.min(...vals);
-      flatPts += 4 - spread;
+      flatPts += Math.max(0, perDimMax - spread);
     }
-    const percent = Math.round(70 + (flatPts / 16) * 22);
-    return { percent: Math.min(94, percent), exactHits: 0, softHits: flatPts, maxHits: 16 };
+    const percent = Math.round(70 + (flatPts / maxHits) * 22);
+    return {
+      percent: Math.min(94, percent),
+      exactHits: 0,
+      softHits: flatPts,
+      maxHits,
+    };
   }
 
   const parts = persona.code.split('-');
@@ -104,12 +115,11 @@ function matchPersona(dimScores, winners, persona) {
     softHits += dimScores[id][expected] || 0;
     if (winners[id] === expected) exactHits += 1;
   }
-  // 基准 68 + 票数贡献 + 精准命中加成 → 常见 72–96
   const percent = Math.max(
     68,
-    Math.min(97, Math.round(68 + (softHits / 16) * 26 + exactHits * 1.8)),
+    Math.min(97, Math.round(68 + (softHits / maxHits) * 26 + exactHits * 1.8)),
   );
-  return { percent, exactHits, softHits, maxHits: 16 };
+  return { percent, exactHits, softHits, maxHits };
 }
 
 /**

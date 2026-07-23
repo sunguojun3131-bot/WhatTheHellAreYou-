@@ -1,7 +1,6 @@
 import {
   DIMENSIONS,
   PERSONAS,
-  PERSONA_BY_CODE,
   QUESTIONS,
 } from './data.js';
 
@@ -119,6 +118,20 @@ function matchPersona(dimScores, winners, persona) {
   return { percent, exactHits, softHits, maxHits };
 }
 
+/** 展示用形象字段（巴纳姆文案直接用 say，不再硬插四维词） */
+function publicPersona(p) {
+  return {
+    id: p.id,
+    emoji: p.emoji,
+    name: p.name,
+    tag: p.tag,
+    quote: p.quote,
+    blurb: p.blurb,
+    say: p.say || '',
+    code: p.code,
+  };
+}
+
 /**
  * @param {number[]} answers index per question, 0-based
  */
@@ -172,8 +185,6 @@ export function scoreQuiz(answers) {
     personaId = 'human';
     via = 'balanced';
   } else {
-    // 与 SBTI 相同思路：在全部形象里选「细维命中」最高的那个
-    // → 匹配度是真实最高相似度，不是编码硬套后再虚报
     const coded = Object.values(PERSONAS).filter((p) => p.code);
     let bestSoft = -1;
     let candidates = [];
@@ -187,7 +198,6 @@ export function scoreQuiz(answers) {
       }
     }
     if (candidates.length > 1) {
-      // 同分：优先精确编码 → 编码汉明距离 → 隐藏分
       const exact = candidates.filter((p) => p.code === code);
       const pool = exact.length ? exact : candidates;
       if (pool.length === 1) {
@@ -220,6 +230,36 @@ export function scoreQuiz(answers) {
   const persona = PERSONAS[personaId];
   const primaryMatch = matchPersona(dimScores, winners, persona);
 
+  const ranked = Object.values(PERSONAS)
+    .filter((p) => p.id !== personaId)
+    .map((p) => {
+      const m = matchPersona(dimScores, winners, p);
+      return { persona: p, match: m };
+    })
+    .sort((a, b) => {
+      if (b.match.softHits !== a.match.softHits) {
+        return b.match.softHits - a.match.softHits;
+      }
+      if (b.match.exactHits !== a.match.exactHits) {
+        return b.match.exactHits - a.match.exactHits;
+      }
+      if (a.persona.code && b.persona.code) {
+        return codeDistance(code, a.persona.code) - codeDistance(code, b.persona.code);
+      }
+      return 0;
+    })
+    .slice(0, 3);
+
+  const topCandidates = ranked.map(({ persona: p, match: m }) => ({
+    id: p.id,
+    emoji: p.emoji,
+    name: p.name,
+    tag: p.tag,
+    quote: p.quote,
+    percent: m.percent,
+    label: `${m.softHits}/${m.maxHits}`,
+  }));
+
   const dimensions = Object.values(DIMENSIONS).map((dim) => {
     const scores = dimScores[dim.id];
     const winner = winners[dim.id];
@@ -247,6 +287,7 @@ export function scoreQuiz(answers) {
     matchedCode: persona.code,
     via,
     hidden,
+    winners,
     match: {
       percent: primaryMatch.percent,
       exactHits: primaryMatch.softHits,
@@ -256,14 +297,8 @@ export function scoreQuiz(answers) {
       label: `${primaryMatch.softHits}/${primaryMatch.maxHits} 维`,
     },
     dimensions,
-    persona: {
-      id: persona.id,
-      emoji: persona.emoji,
-      name: persona.name,
-      tag: persona.tag,
-      quote: persona.quote,
-      blurb: persona.blurb,
-    },
+    topCandidates,
+    persona: publicPersona(persona),
   };
 }
 
@@ -275,4 +310,10 @@ export function getPublicQuestions() {
     dimension: dimension || null,
     options: options.map((o) => ({ text: o.text })),
   }));
+}
+
+export function getPublicPersona(personaId) {
+  const p = PERSONAS[personaId];
+  if (!p) return null;
+  return publicPersona(p);
 }

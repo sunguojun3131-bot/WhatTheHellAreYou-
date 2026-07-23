@@ -28,9 +28,5 @@ export function trackShare() {
 }
 
 export function fetchPersona(personaId) {
-  return request('/api/personas').then((list) => {
-    const p = list.find((x) => x.id === personaId);
-    if (!p) throw new Error('未知形象');
-    return p;
-  });
+  return request(`/api/personas/${personaId}`);
 }

@@ -2,7 +2,7 @@ import express from 'express';
 import cors from 'cors';
 import path from 'path';
 import { fileURLToPath } from 'url';
-import { getPublicQuestions, scoreQuiz } from '../shared/scoring.js';
+import { getPublicQuestions, scoreQuiz, getPublicPersona } from '../shared/scoring.js';
 import { PERSONAS } from '../shared/data.js';
 import {
   recordResult,
@@ -31,16 +31,16 @@ app.get('/api/questions', (_req, res) => {
 
 app.get('/api/personas', (_req, res) => {
   res.json(
-    Object.values(PERSONAS).map((p) => ({
-      id: p.id,
-      emoji: p.emoji,
-      name: p.name,
-      tag: p.tag,
-      quote: p.quote,
-      blurb: p.blurb,
-      code: p.code,
-    })),
+    Object.keys(PERSONAS)
+      .map((id) => getPublicPersona(id))
+      .filter(Boolean),
   );
+});
+
+app.get('/api/personas/:id', (req, res) => {
+  const p = getPublicPersona(req.params.id);
+  if (!p) return res.status(404).json({ error: '形象不存在' });
+  res.json(p);
 });
 
 app.post('/api/submit', (req, res) => {

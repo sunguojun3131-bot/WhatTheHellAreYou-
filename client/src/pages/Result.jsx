@@ -2,6 +2,32 @@ import { useEffect, useState } from 'react';
 import { Link, useLocation, useParams } from 'react-router-dom';
 import { fetchPersona, fetchPersonaStats, trackShare } from '../api.js';
 
+function Portrait({ personaId, name }) {
+  return (
+    <div className="portrait-slot">
+      <img
+        className="portrait-img"
+        src={`/personas/${personaId}.png`}
+        alt={name}
+        onError={(e) => {
+          const el = e.currentTarget;
+          if (el.dataset.tried === 'webp') {
+            el.style.display = 'none';
+            el.nextElementSibling?.classList.remove('hidden');
+            return;
+          }
+          el.dataset.tried = 'webp';
+          el.src = `/personas/${personaId}.webp`;
+        }}
+      />
+      <div className="portrait-fallback hidden">
+        <strong>形象画像预留位</strong>
+        <span>将图片放到 client/public/personas/{personaId}.png</span>
+      </div>
+    </div>
+  );
+}
+
 export default function Result() {
   const { personaId } = useParams();
   const location = useLocation();
@@ -93,7 +119,7 @@ export default function Result() {
     return <div className="loading">结果生成中…</div>;
   }
 
-  const { persona, stats, dimensions, match } = result;
+  const { persona, stats, dimensions, match, topCandidates, code } = result;
   const userPercent = stats?.percent ?? 0;
 
   return (
@@ -117,53 +143,20 @@ export default function Result() {
           {stats?.totalResults != null ? `（基于 ${stats.totalResults} 次结果）` : ''}
         </p>
 
-        <div className="portrait-slot">
-          <img
-            className="portrait-img"
-            src={`/personas/${result.personaId}.png`}
-            alt={persona.name}
-            onError={(e) => {
-              const el = e.currentTarget;
-              if (el.dataset.tried === 'webp') {
-                el.style.display = 'none';
-                el.nextElementSibling?.classList.remove('hidden');
-                return;
-              }
-              el.dataset.tried = 'webp';
-              el.src = `/personas/${result.personaId}.webp`;
-            }}
-          />
-          <div className="portrait-fallback hidden">
-            <strong>形象画像预留位</strong>
-            <span>将图片放到 client/public/personas/{result.personaId}.png</span>
-          </div>
-        </div>
+        <Portrait personaId={result.personaId} name={persona.name} />
       </section>
 
-      <section className="blurb-card">
-        <h3 style={{ margin: '0 0 8px', fontSize: '1rem' }}>该形象的简单解读</h3>
-        <p className="blurb">{persona.blurb}</p>
-      </section>
-
-      {match ? (
-        <section className="panel-card">
-          <h3>
-            {persona.name}
-            {persona.tag ? `（${persona.tag}）` : ''}
-          </h3>
-          <div className="match-badge" style={{ marginTop: 0 }}>
-            匹配度 {match.percent}% · 精准命中 {match.label}
-          </div>
-          <p className="match-desc">
-            匹配度 = 精准命中 ÷ {match.exactTotal}（{match.exactHits}/{match.exactTotal} ={' '}
-            {match.percent}%），与徽章数字同一口径。系统会在全部形象里选命中最高的那个给你
-            {match.dimHits != null
-              ? `；其中大维完全吻合 ${match.dimHits}/${match.dimTotal}`
-              : ''}
-            。
-          </p>
+      {persona.say ? (
+        <section className="blurb-card say-card">
+          <h3 className="card-label">系统对你说</h3>
+          <p className="say">{persona.say}</p>
         </section>
       ) : null}
+
+      <section className="blurb-card">
+        <h3 className="card-label">该形象的简单解读</h3>
+        <p className="blurb">{persona.blurb}</p>
+      </section>
 
       <div className="ad-slot ad-slot--inline" aria-hidden="true">
         <span>广告位预留</span>
@@ -171,14 +164,17 @@ export default function Result() {
 
       {dimensions?.length ? (
         <>
-          <h2 className="section-title">维度倾向分析</h2>
+          <h2 className="section-title">四维倾向分析</h2>
+          {code ? <p className="dim-code">你的倾向码 · {code}</p> : null}
+          <p className="dim-lead">每维三极互斥，柱越高表示你在这极上选得越多。</p>
           {dimensions.map((dim) => (
             <section key={dim.id} className="dim-card">
               <div className="dim-head">
                 <h3>
-                  {dim.name} · {dim.winnerLabel}
+                  {dim.name}
+                  <span className="dim-winner-chip">{dim.winnerLabel}</span>
                 </h3>
-                <span className="dim-match">倾向 {dim.matchPercent}%</span>
+                <span className="dim-match">{dim.matchPercent}%</span>
               </div>
               {dim.bars.map((bar) => (
                 <div key={bar.key} className={`bar-row ${bar.isWinner ? 'is-win' : ''}`}>
@@ -194,9 +190,37 @@ export default function Result() {
         </>
       ) : (
         <p className="lead" style={{ marginTop: 24 }}>
-          这是分享打开的结果页。自己测一遍才能看到完整维度分析。
+          这是分享打开的结果页。自己测一遍才能看到完整维度分析和相似形象。
         </p>
       )}
+
+      {topCandidates?.length ? (
+        <>
+          <h2 className="section-title">你也很像</h2>
+          <p className="dim-lead">按答题命中排的相近形象，主结果仍是上面那个。</p>
+          <div className="similar-grid">
+            {topCandidates.map((c) => (
+              <div key={c.id} className="similar-card">
+                <img
+                  className="similar-thumb"
+                  src={`/personas/${c.id}.png`}
+                  alt=""
+                  onError={(e) => {
+                    e.currentTarget.style.display = 'none';
+                  }}
+                />
+                <div className="similar-body">
+                  <strong className="similar-name">{c.name}</strong>
+                  {c.tag ? <span className="similar-tag">{c.tag}</span> : null}
+                  <span className="similar-score">
+                    {c.percent}% · {c.label}
+                  </span>
+                </div>
+              </div>
+            ))}
+          </div>
+        </>
+      ) : null}
 
       <div className="btn-row" style={{ marginTop: 24 }}>
         <button type="button" className="btn btn-ghost" onClick={share}>

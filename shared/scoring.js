@@ -1,6 +1,7 @@
 import {
   DIMENSIONS,
   PERSONAS,
+  POLE_TIPS,
   QUESTIONS,
 } from './data.js';
 
@@ -260,10 +261,12 @@ export function scoreQuiz(answers) {
     label: `${m.softHits}/${m.maxHits}`,
   }));
 
-  const dimensions = Object.values(DIMENSIONS).map((dim) => {
+  const dimensions = Object.values(DIMENSIONS).map((dim, index) => {
     const scores = dimScores[dim.id];
     const winner = winners[dim.id];
     const pctMap = distributePercents(scores);
+    const matchPercent = pctMap[winner];
+    const level = matchPercent >= 50 ? 'H' : matchPercent >= 36 ? 'M' : 'L';
     const bars = Object.entries(dim.poles).map(([key, label]) => ({
       key,
       label,
@@ -274,12 +277,36 @@ export function scoreQuiz(answers) {
     return {
       id: dim.id,
       name: dim.name,
+      group: dim.group,
+      codeLabel: `${winner}${index + 1}`,
       winner,
       winnerLabel: dim.poles[winner],
-      matchPercent: pctMap[winner],
+      matchPercent,
+      level,
+      tip: POLE_TIPS[winner] || '',
       bars,
     };
   });
+
+  /** 12 格完整指纹：四维 × 三极，按占比从高到低 */
+  const fingerprint = dimensions
+    .flatMap((dim) =>
+      dim.bars.map((bar) => {
+        const level = bar.percent >= 40 ? 'H' : bar.percent >= 20 ? 'M' : 'L';
+        return {
+          id: `${dim.id}-${bar.key}`,
+          group: dim.group,
+          key: bar.key,
+          label: bar.label,
+          codeLabel: bar.key,
+          percent: bar.percent,
+          level,
+          tip: POLE_TIPS[bar.key] || '',
+          isWinner: bar.isWinner,
+        };
+      }),
+    )
+    .sort((a, b) => b.percent - a.percent || a.id.localeCompare(b.id));
 
   return {
     personaId,
@@ -297,6 +324,7 @@ export function scoreQuiz(answers) {
       label: `${primaryMatch.softHits}/${primaryMatch.maxHits} 维`,
     },
     dimensions,
+    fingerprint,
     topCandidates,
     persona: publicPersona(persona),
   };

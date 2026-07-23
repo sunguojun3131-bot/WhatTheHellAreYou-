@@ -39,7 +39,7 @@ app.get('/api/personas', (_req, res) => {
 
 app.get('/api/personas/:id', (req, res) => {
   const p = getPublicPersona(req.params.id);
-  if (!p) return res.status(404).json({ error: '形象不存在' });
+  if (!p) return res.status(404).json({ error: '形象不存在。' });
   res.json(p);
 });
 
@@ -58,14 +58,14 @@ app.post('/api/submit', (req, res) => {
       },
     });
   } catch (err) {
-    res.status(400).json({ error: err.message || '提交失败' });
+    res.status(400).json({ error: err.message || '提交失败。' });
   }
 });
 
 app.get('/api/stats/:personaId', (req, res) => {
   const id = req.params.personaId;
   if (!PERSONAS[id]) {
-    return res.status(404).json({ error: '未知形象' });
+    return res.status(404).json({ error: '未知形象。' });
   }
   res.json(getStatsSummary(id));
 });
@@ -85,7 +85,7 @@ app.get('*', (req, res, next) => {
   const index = path.join(dist, 'index.html');
   res.sendFile(index, (err) => {
     if (err) {
-      res.status(404).send('请先 npm run build，或使用 npm run dev 开发模式');
+      res.status(404).send('请先 npm run build，或使用 npm run dev 开发模式。');
     }
   });
 });

@@ -117,7 +117,7 @@ export default function Quiz() {
       </div>
 
       {error ? <p className="error">{error}</p> : null}
-      {submitting ? <p className="lead">正在生成结果…</p> : null}
+      {submitting ? <p className="lead">正在生成结果……</p> : null}
 
       <div className="quiz-footer" style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
         {isLast ? (
@@ -127,7 +127,7 @@ export default function Quiz() {
             onClick={viewResult}
             disabled={answers[index] == null || submitting}
           >
-            {submitting ? '结算中…' : '查看测试结果'}
+            {submitting ? '结算中……' : '查看测试结果'}
           </button>
         ) : null}
         <button

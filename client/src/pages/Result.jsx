@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link, useLocation, useParams } from 'react-router-dom';
 import { fetchPersona, fetchPersonaStats, trackShare } from '../api.js';
+import { POLE_TIPS } from '../../../shared/data.js';
 
 function Portrait({ personaId, name }) {
   return (
@@ -22,7 +23,6 @@ function Portrait({ personaId, name }) {
       />
       <div className="portrait-fallback hidden">
         <strong>形象画像预留位</strong>
-        <span>将图片放到 client/public/personas/{personaId}.png</span>
       </div>
     </div>
   );
@@ -51,7 +51,7 @@ export default function Result() {
     }
 
     if (!personaId) {
-      setError('没有结果，请重新测试');
+      setError('没有结果，请重新测试。');
       return;
     }
 
@@ -73,7 +73,7 @@ export default function Result() {
   async function share() {
     const url = `${window.location.origin}/result/${result.personaId}`;
     const title = '你是个什么东西？';
-    const text = `我是「${result.persona.name}」——${result.persona.quote} 你也来测测？`;
+    const text = `我是「${result.persona.name}」——${result.persona.quote}你也来测测？`;
 
     try {
       await trackShare();
@@ -84,7 +84,7 @@ export default function Result() {
     if (navigator.share) {
       try {
         await navigator.share({ title, text, url });
-        setToast('已唤起分享');
+        setToast('已唤起分享。');
         return;
       } catch {
         /* fallthrough */
@@ -93,7 +93,7 @@ export default function Result() {
 
     try {
       await navigator.clipboard.writeText(`${text}\n${url}`);
-      setToast('链接已复制，去微信粘贴给朋友吧');
+      setToast('链接已复制，去微信粘贴给朋友吧。');
     } catch {
       setToast(url);
     }
@@ -116,11 +116,30 @@ export default function Result() {
   }
 
   if (!result?.persona) {
-    return <div className="loading">结果生成中…</div>;
+    return <div className="loading">结果生成中……</div>;
   }
 
-  const { persona, stats, dimensions, match, topCandidates, code } = result;
+  const { persona, stats, dimensions, fingerprint, match, topCandidates } = result;
   const userPercent = stats?.percent ?? 0;
+  const fpCards = (
+    fingerprint?.length > 0
+      ? fingerprint
+      : (dimensions || []).flatMap((dim) =>
+          (dim.bars || []).map((bar) => ({
+            id: `${dim.id}-${bar.key}`,
+            group: dim.group || dim.name,
+            key: bar.key,
+            label: bar.label,
+            codeLabel: bar.key,
+            percent: bar.percent,
+            level: bar.percent >= 40 ? 'H' : bar.percent >= 20 ? 'M' : 'L',
+            tip: POLE_TIPS[bar.key] || '',
+            isWinner: bar.isWinner,
+          })),
+        )
+  )
+    .slice()
+    .sort((a, b) => (b.percent || 0) - (a.percent || 0) || String(a.id).localeCompare(String(b.id)));
 
   return (
     <main className="page">
@@ -129,7 +148,6 @@ export default function Result() {
           你是一<em>个</em>：
         </p>
         <h1 className="result-name">{persona.name}</h1>
-        <span className="result-tag">{persona.tag}</span>
         <p className="result-quote">{persona.quote}</p>
 
         {match ? (
@@ -146,51 +164,59 @@ export default function Result() {
         <Portrait personaId={result.personaId} name={persona.name} />
       </section>
 
-      {persona.say ? (
-        <section className="blurb-card say-card">
-          <h3 className="card-label">系统对你说</h3>
-          <p className="say">{persona.say}</p>
-        </section>
-      ) : null}
+      {(persona.blurb || persona.say) && (
+        <section className="analysis-stack">
+          {persona.blurb ? (
+            <div className="blurb-card blurb-card--quote">
+              <p className="blurb">{persona.blurb}</p>
+            </div>
+          ) : null}
 
-      <section className="blurb-card">
-        <h3 className="card-label">该形象的简单解读</h3>
-        <p className="blurb">{persona.blurb}</p>
-      </section>
+          {persona.say ? (
+            <div className="blurb-card say-card">
+              <p className="card-eyebrow">Personality</p>
+              <h3 className="card-label">人格分析</h3>
+              <p className="say">{persona.say}</p>
+            </div>
+          ) : null}
+        </section>
+      )}
 
       <div className="ad-slot ad-slot--inline" aria-hidden="true">
         <span>广告位预留</span>
       </div>
 
-      {dimensions?.length ? (
-        <>
-          <h2 className="section-title">四维倾向分析</h2>
-          {code ? <p className="dim-code">你的倾向码 · {code}</p> : null}
-          <p className="dim-lead">每维三极互斥，柱越高表示你在这极上选得越多。</p>
-          {dimensions.map((dim) => (
-            <section key={dim.id} className="dim-card">
-              <div className="dim-head">
-                <h3>
-                  {dim.name}
-                  <span className="dim-winner-chip">{dim.winnerLabel}</span>
-                </h3>
-                <span className="dim-match">{dim.matchPercent}%</span>
-              </div>
-              {dim.bars.map((bar) => (
-                <div key={bar.key} className={`bar-row ${bar.isWinner ? 'is-win' : ''}`}>
-                  <span>{bar.label}</span>
-                  <div className="bar-track">
-                    <div className="bar-fill" style={{ width: `${bar.percent}%` }} />
-                  </div>
-                  <span>{bar.percent}%</span>
+      {fpCards.length ? (
+        <section className="fingerprint">
+          <p className="fingerprint-eyebrow">该形象的十二极指纹（四维×三极）</p>
+          <h2 className="fingerprint-title">
+            <span className="fingerprint-name">{persona.name}</span>
+            <span className="fingerprint-suffix">的典型维度落点</span>
+          </h2>
+          <div className="fingerprint-grid">
+            {fpCards.map((card) => (
+              <article
+                key={card.id}
+                className={`fp-card ${card.isWinner ? 'is-win' : ''}`}
+              >
+                <div className="fp-card-top">
+                  <span className="fp-group">{card.group}</span>
+                  <span className={`fp-level fp-level--${card.level}`} title={`强度 ${card.level}`}>
+                    {card.level}
+                  </span>
                 </div>
-              ))}
-            </section>
-          ))}
-        </>
+                <h3 className="fp-name">
+                  <em>{card.codeLabel}</em> {card.label}
+                </h3>
+                <p className="fp-tip">{card.tip || '该极点暂无描述。'}</p>
+                <span className="fp-pct">{card.percent}%</span>
+              </article>
+            ))}
+          </div>
+        </section>
       ) : (
         <p className="lead" style={{ marginTop: 24 }}>
-          这是分享打开的结果页。自己测一遍才能看到完整维度分析和相似形象。
+          这是分享打开的结果页。自己测一遍才能看到维度落点与相似形象。
         </p>
       )}
 
@@ -201,17 +227,28 @@ export default function Result() {
           <div className="similar-grid">
             {topCandidates.map((c) => (
               <div key={c.id} className="similar-card">
-                <img
-                  className="similar-thumb"
-                  src={`/personas/${c.id}.png`}
-                  alt=""
-                  onError={(e) => {
-                    e.currentTarget.style.display = 'none';
-                  }}
-                />
+                <div className="similar-thumb-wrap">
+                  <img
+                    className="similar-thumb"
+                    src={`/personas/${c.id}.png`}
+                    alt=""
+                    onError={(e) => {
+                      const el = e.currentTarget;
+                      if (el.dataset.tried === 'webp') {
+                        el.remove();
+                        return;
+                      }
+                      el.dataset.tried = 'webp';
+                      el.src = `/personas/${c.id}.webp`;
+                    }}
+                  />
+                  <span className="similar-emoji" aria-hidden="true">
+                    {c.emoji || '·'}
+                  </span>
+                </div>
                 <div className="similar-body">
                   <strong className="similar-name">{c.name}</strong>
-                  {c.tag ? <span className="similar-tag">{c.tag}</span> : null}
+                  {c.quote ? <span className="similar-quote">{c.quote}</span> : null}
                   <span className="similar-score">
                     {c.percent}% · {c.label}
                   </span>

@@ -323,6 +323,7 @@ a {
   font-weight: 600;
   line-height: 1.45;
   color: var(--ink);
+  white-space: pre-line;
 }
 
 .result-percent {
@@ -348,22 +349,32 @@ a {
   margin: 16px 0 0;
   min-height: 240px;
   border-radius: 14px;
-  border: 1px dashed #b7c6d8;
-  background:
-    repeating-linear-gradient(
-      -45deg,
-      transparent,
-      transparent 8px,
-      rgba(79, 124, 172, 0.04) 8px,
-      rgba(79, 124, 172, 0.04) 16px
-    ),
-    #f7fafc;
+  border: 1px solid var(--line);
+  background: #eef3f9;
   display: grid;
   place-items: center;
+  overflow: hidden;
   color: var(--muted);
   text-align: center;
+}
+
+.portrait-img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: contain;
+  display: block;
+  background: #eef3f9;
+}
+
+.portrait-fallback {
   padding: 20px;
   gap: 6px;
+  display: grid;
+  place-items: center;
+}
+
+.portrait-fallback.hidden {
+  display: none;
 }
 
 .portrait-slot strong {
@@ -386,6 +397,7 @@ a {
   line-height: 1.75;
   color: #334155;
   font-size: 0.98rem;
+  white-space: pre-line;
 }
 
 .section-title {

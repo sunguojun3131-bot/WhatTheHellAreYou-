@@ -186,23 +186,23 @@ export const PERSONAS = {
   hard_to_say: {
     id: 'hard_to_say',
     code: 'I-R-S-O',
-    emoji: '🤔',
-    name: '这很难评',
-    tag: '理性观察员',
-    quote: '我准备了两套说辞。',
+    emoji: '🎠',
+    name: '投币唱歌的摇摇车',
+    tag: '摇一摇~',
+    quote: '爸爸的爸爸叫神么!',
     blurb:
-      '表面上云淡风轻，心里其实腥风血雨了吧',
+      '快乐浓缩在一平方米底盘里，绝不外溢。投币才动、不投就死机；晃幅十年如一日。周围再热闹，也只在角落和自己较劲。',
     hiddenBias: { abs: 0, rit: 1, unc: 0 },
   },
   yabi: {
     id: 'yabi',
     code: 'E-N-G-L',
-    emoji: '🤪',
-    name: '亚比囧囧囧',
-    tag: '抽象艺术家',
-    quote: '中年硬汉 卖萌核弹',
+    emoji: '🔊',
+    name: '广场舞领队手里的音箱',
+    tag: '全场总控',
+    quote: '最炫民族风切极乐净土，准备好了吗？',
     blurb:
-      '这个啥意思我也不知道，但是很抽象!那就够了!你会带着队伍往前冲，同时也有照顾到小细节的温柔。',
+      '引领全场，你是最艳的那朵!就是有点吵...',
     hiddenBias: { abs: 2, rit: 0, unc: 1 },
   },
   beef_noodle: {
@@ -213,7 +213,8 @@ export const PERSONAS = {
     tag: '原则主义者',
     quote: '欸！弄一碗面给你！',
     blurb:
-      '不加葱花就不加嘛，我也妹加啊。你做事讲究原则与规矩，认真负责，但有时候还需要一点变通',
+      '不加葱花就不加嘛，我也妹加啊。\n' +
+        '你做事讲究原则与规矩，认真负责，但有时候还需要一点变通',
     hiddenBias: { abs: 0, rit: 1, unc: 1 },
   },
   tomato: {
@@ -224,18 +225,19 @@ export const PERSONAS = {
     tag: '自洽哲学家',
     quote: '要不要蘸个番茄酱？',
     blurb:
-      '渴了可以整点白开水兑纯净水喝。你是朋友中的点子王，总能逗的朋友捧腹大笑',
+      '渴了可以整点白开水兑纯净水。\n' +
+        '你是朋友中的点子王，总能逗的朋友捧腹大笑。',
     hiddenBias: { abs: 1, rit: 0, unc: 2 },
   },
   thanks: {
     id: 'thanks',
     code: 'M-R-S-C',
-    emoji: '📽️',
-    name: 'PPT最后一页的谢谢观看',
-    tag: '结尾即跑路',
-    quote: '汇报人：谢谢观看！',
+    emoji: '😴',
+    name: '开直播睡觉的人',
+    tag: '挂机稳态',
+    quote: '呼噜声当ASMR了',
     blurb:
-      '"你这个结尾能不能丰富一点？" "谢——谢——观——看——"。不管如何，反正我表面礼貌了，你们如何想那我不管，溜了~',
+      '睡觉就算了，十万人观看是何意味？！左下角的小黄车是何意味？！',
     hiddenBias: { abs: 0, rit: 2, unc: 0 },
   },
   ctrl_z: {
@@ -246,7 +248,8 @@ export const PERSONAS = {
     tag: '修正大师',
     quote: '我能退回去再测一遍吗？',
     blurb:
-      '什么叫Ctrl+Z不能撤回Ctrl+Z? 你理性多于感性，做事以稳为主，虽然有的时候可能慢半拍后知后觉',
+      '什么叫Ctrl+Z不能撤回Ctrl+Z?\n' +
+        '你理性多于感性，做事以稳为主，虽然有的时候可能慢半拍后知后觉',
     hiddenBias: { abs: 0, rit: 2, unc: 0 },
   },
   tape: {
@@ -257,27 +260,29 @@ export const PERSONAS = {
     tag: '执着探索者',
     quote: '不是，我都摸好几圈了。',
     blurb:
-      '找了一圈又一圈，你会不断探索，独自专研。',
+      '找了一圈又一圈，嘿我就不信了!\n' +
+        '找到了!完，撕裂了....',
     hiddenBias: { abs: 0, rit: 1, unc: 1 },
   },
   fishball: {
     id: 'fishball',
     code: 'E-N-G-O',
-    emoji: '🍜',
-    name: '鱼丸粗面',
-    tag: '反套路玩家',
-    quote: '不要鱼丸不要面。',
+    emoji: '🗡️',
+    name: '梦之泪伤',
+    tag: '偷家封神',
+    quote: '他出了一个名刀司命!!!',
     blurb:
-      '规则给我，我不按那个走。你点单的方式本身就是一种人格声明。',
+      '梦之泪伤，帅气的脸庞。梦之泪伤，峡谷之中称王。\n' +
+        '在所有人都意想不到的地方，总有你的踪影，自己一个人就是一段传奇',
     hiddenBias: { abs: 2, rit: 0, unc: 2 },
   },
   usb: {
     id: 'usb',
     code: 'I-N-A-O',
     emoji: '🔌',
-    name: '反面USB',
+    name: '又插反的USB口',
     tag: '倔强挑战者',
-    quote: '插了三次为什么还是反的？',
+    quote: '转了三次为什么还是反的？',
     blurb:
       '明明可顺，偏要验证针对。你和宇宙之间隔着一个永远插反的口。',
     hiddenBias: { abs: 1, rit: 0, unc: 2 },

@@ -80,8 +80,8 @@ function distributePercents(scores) {
 }
 
 /**
- * 对某一形象的软匹配（仿 SBTI）
- * maxHits = 四维票数之和（现为每维 6 题 → 24）
+ * 对某一形象的软匹配
+ * 匹配度 = 细维命中数 / 总细维（24），与徽章「x/24」同一口径，不再人为抬高
  */
 function matchPersona(dimScores, winners, persona) {
   const dimTotals = DIM_ORDER.map((id) =>
@@ -97,9 +97,9 @@ function matchPersona(dimScores, winners, persona) {
       const spread = Math.max(...vals) - Math.min(...vals);
       flatPts += Math.max(0, perDimMax - spread);
     }
-    const percent = Math.round(70 + (flatPts / maxHits) * 22);
+    const percent = Math.round((flatPts / maxHits) * 100);
     return {
-      percent: Math.min(94, percent),
+      percent,
       exactHits: 0,
       softHits: flatPts,
       maxHits,
@@ -115,10 +115,7 @@ function matchPersona(dimScores, winners, persona) {
     softHits += dimScores[id][expected] || 0;
     if (winners[id] === expected) exactHits += 1;
   }
-  const percent = Math.max(
-    68,
-    Math.min(97, Math.round(68 + (softHits / maxHits) * 26 + exactHits * 1.8)),
-  );
+  const percent = Math.round((softHits / maxHits) * 100);
   return { percent, exactHits, softHits, maxHits };
 }
 
@@ -160,85 +157,73 @@ export function scoreQuiz(answers) {
     isFlat(dimScores.action) &&
     isFlat(dimScores.social);
 
-  let personaId;
-  let code = null;
-  let via = 'exact';
-
-  if (rawFlat) {
-    personaId = 'human';
-    via = 'balanced';
-  } else {
-    const energy = pickWinner(dimScores.energy, DIMENSIONS.energy.tieBreak);
-    const thinking = pickWinner(dimScores.thinking, DIMENSIONS.thinking.tieBreak);
-    const action = pickWinner(dimScores.action, DIMENSIONS.action.tieBreak);
-    const social = pickWinner(dimScores.social, DIMENSIONS.social.tieBreak);
-    code = `${energy}-${thinking}-${action}-${social}`;
-
-    if (PERSONA_BY_CODE[code]) {
-      personaId = PERSONA_BY_CODE[code];
-      via = 'exact';
-    } else {
-      const coded = Object.values(PERSONAS).filter((p) => p.code);
-      let bestDist = 99;
-      let candidates = [];
-      for (const p of coded) {
-        const d = codeDistance(code, p.code);
-        if (d < bestDist) {
-          bestDist = d;
-          candidates = [p];
-        } else if (d === bestDist) {
-          candidates.push(p);
-        }
-      }
-      if (candidates.length === 1) {
-        personaId = candidates[0].id;
-        via = 'nearest';
-      } else {
-        candidates.sort((a, b) => compareHidden(a, b, hidden));
-        personaId = candidates[0].id;
-        via = 'nearest+hidden';
-      }
-    }
-  }
-
-  const persona = PERSONAS[personaId];
   const winners = {
     energy: pickWinner(dimScores.energy, DIMENSIONS.energy.tieBreak),
     thinking: pickWinner(dimScores.thinking, DIMENSIONS.thinking.tieBreak),
     action: pickWinner(dimScores.action, DIMENSIONS.action.tieBreak),
     social: pickWinner(dimScores.social, DIMENSIONS.social.tieBreak),
   };
+  const code = `${winners.energy}-${winners.thinking}-${winners.action}-${winners.social}`;
 
+  let personaId;
+  let via = 'exact';
+
+  if (rawFlat) {
+    personaId = 'human';
+    via = 'balanced';
+  } else {
+    // 与 SBTI 相同思路：在全部形象里选「细维命中」最高的那个
+    // → 匹配度是真实最高相似度，不是编码硬套后再虚报
+    const coded = Object.values(PERSONAS).filter((p) => p.code);
+    let bestSoft = -1;
+    let candidates = [];
+    for (const p of coded) {
+      const m = matchPersona(dimScores, winners, p);
+      if (m.softHits > bestSoft) {
+        bestSoft = m.softHits;
+        candidates = [p];
+      } else if (m.softHits === bestSoft) {
+        candidates.push(p);
+      }
+    }
+    if (candidates.length > 1) {
+      // 同分：优先精确编码 → 编码汉明距离 → 隐藏分
+      const exact = candidates.filter((p) => p.code === code);
+      const pool = exact.length ? exact : candidates;
+      if (pool.length === 1) {
+        personaId = pool[0].id;
+      } else {
+        let bestDist = 99;
+        let near = [];
+        for (const p of pool) {
+          const d = codeDistance(code, p.code);
+          if (d < bestDist) {
+            bestDist = d;
+            near = [p];
+          } else if (d === bestDist) {
+            near.push(p);
+          }
+        }
+        if (near.length > 1) near.sort((a, b) => compareHidden(a, b, hidden));
+        personaId = near[0].id;
+      }
+      via =
+        PERSONAS[personaId].code === code
+          ? 'exact'
+          : 'best-match+tie';
+    } else {
+      personaId = candidates[0].id;
+      via = PERSONAS[personaId].code === code ? 'exact' : 'best-match';
+    }
+  }
+
+  const persona = PERSONAS[personaId];
   const primaryMatch = matchPersona(dimScores, winners, persona);
-
-  // 主结果展示分：保证「你的形象」匹配度不低于同批最高候选太多
-  const allMatches = Object.values(PERSONAS).map((p) => ({
-    id: p.id,
-    ...matchPersona(dimScores, winners, p),
-  }));
-  const bestOther = Math.max(
-    ...allMatches.filter((m) => m.id !== personaId).map((m) => m.percent),
-    0,
-  );
-  const displayMatchPercent = Math.max(
-    primaryMatch.percent,
-    Math.min(96, bestOther + 3),
-  );
 
   const dimensions = Object.values(DIMENSIONS).map((dim) => {
     const scores = dimScores[dim.id];
-    const total = Object.values(scores).reduce((a, b) => a + b, 0) || 1;
     const winner = winners[dim.id];
     const pctMap = distributePercents(scores);
-    const sorted = Object.values(scores).sort((a, b) => b - a);
-    const gap = (sorted[0] || 0) - (sorted[1] || 0);
-    const tendency = Math.max(
-      52,
-      Math.min(
-        96,
-        Math.round(48 + scores[winner] * 10 + gap * 6 + pctMap[winner] * 0.12),
-      ),
-    );
     const bars = Object.entries(dim.poles).map(([key, label]) => ({
       key,
       label,
@@ -251,7 +236,7 @@ export function scoreQuiz(answers) {
       name: dim.name,
       winner,
       winnerLabel: dim.poles[winner],
-      matchPercent: tendency,
+      matchPercent: pctMap[winner],
       bars,
     };
   });
@@ -263,10 +248,12 @@ export function scoreQuiz(answers) {
     via,
     hidden,
     match: {
-      percent: displayMatchPercent,
-      exactHits: primaryMatch.exactHits,
-      exactTotal: 4,
-      label: `${primaryMatch.exactHits}/4 维`,
+      percent: primaryMatch.percent,
+      exactHits: primaryMatch.softHits,
+      exactTotal: primaryMatch.maxHits,
+      dimHits: primaryMatch.exactHits,
+      dimTotal: 4,
+      label: `${primaryMatch.softHits}/${primaryMatch.maxHits} 维`,
     },
     dimensions,
     persona: {

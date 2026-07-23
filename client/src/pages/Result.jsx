@@ -118,8 +118,25 @@ export default function Result() {
         </p>
 
         <div className="portrait-slot">
-          <strong>形象画像预留位</strong>
-          <span>以后在这里放你设计的美术形象</span>
+          <img
+            className="portrait-img"
+            src={`/personas/${result.personaId}.png`}
+            alt={persona.name}
+            onError={(e) => {
+              const el = e.currentTarget;
+              if (el.dataset.tried === 'webp') {
+                el.style.display = 'none';
+                el.nextElementSibling?.classList.remove('hidden');
+                return;
+              }
+              el.dataset.tried = 'webp';
+              el.src = `/personas/${result.personaId}.webp`;
+            }}
+          />
+          <div className="portrait-fallback hidden">
+            <strong>形象画像预留位</strong>
+            <span>将图片放到 client/public/personas/{result.personaId}.png</span>
+          </div>
         </div>
       </section>
 
@@ -138,7 +155,12 @@ export default function Result() {
             匹配度 {match.percent}% · 精准命中 {match.label}
           </div>
           <p className="match-desc">
-            按四维落点与形象原型比对：命中越高越像这个东西。命中率高时，它就是你的主画像。
+            匹配度 = 精准命中 ÷ {match.exactTotal}（{match.exactHits}/{match.exactTotal} ={' '}
+            {match.percent}%），与徽章数字同一口径。系统会在全部形象里选命中最高的那个给你
+            {match.dimHits != null
+              ? `；其中大维完全吻合 ${match.dimHits}/${match.dimTotal}`
+              : ''}
+            。
           </p>
         </section>
       ) : null}
